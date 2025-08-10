@@ -1,0 +1,17 @@
+{
+  "lookup": {
+    "eJyLrq6NBQAEOAGx": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohvSg1taS2NhYA6dwbhQ==": "utter_greet",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohvSg1taSWgBmlJSWpRfEQpbhMiAUAQvc0lw==": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohvSg1taSWgBmlJSWpRfEQpeSZQMAVufn5KfGleRmJBQWVtbWxAN75UWc=": "utter_cheer_up",
+    "eJydjlEKgCAQRK/iATqBV4lYxJYUchVdgxDv3oL9G/0MM/B4zNr6olrKeIGx7CNp1UYBMgG1esfpCyMJWwtmYTzJZK2OjMh94qjMmGGg/wyTFyHGHSo5k9L97Yx1KFnTzLU9XiFuqQ==": "action_listen",
+    "eJyljlEKgCAQBa/iATqBV4kQsTWFXGVdgxDvnlD/Rv0s+2AYZq5tEjURHEob9hGlqPejUAeQ4hm7zwzY2ZKBOuOxT5ZiIwBuA0dhBlI3+s0wqAgxrqqg0ymd72KMg35L+ucaZGlrPYXWlgu/wIjb": "utter_did_that_help",
+    "eJyljtEJwzAMBVfxAJ3Aq5QiRKzUglg2ilwoJrvXkPav4JD8CD04jru37eZaUXoBTsZZvGv7A4KJvPuOhVcj6WxdSTvD0qd591Qi2waOakYKO3rOMKhIOQeoErGU97GYKVK/tVxzDbJwnlnTsaDAASyiQaTlT9VP9fgAEnulfQ==": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohPT8/JakytbY2FgAh+hxX": "utter_goodbye",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohPT8/JakytZaAKaUlJalF8TDFuE2JBQCMqTcN": "action_listen",
+    "eJyljlEKgCAQBa/iATqBV4kQsUcKtYqtQYh3b6H+jfpZ9sEwzFjboGrKOIx1HCJpVe/HkN2g1TPWsDNI2LIjCxNIJmu1ZIBbx1GYkc2NfjN0KrYYZ1PI25TOdzHOQ25J/1ydrBkkiukCrvCIFg==": "utter_did_that_help",
+    "eJyljlEKwyAQBa/iAXICr1LCIvERBV3FrIEiuXsF+1kwpD/LPhiGebVrUS0XnGQ28Ym1auMhNhFafUfwh4A7Ww+UznjuU7TaCyDXxFFFUGigzwyTipiSpcrO5Py+F7M59Fvzf65JlgXfzLHekjgj5BB+NA3R+gF/W6Pz": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohvSg1taSWgBmlJSWpRfEQpeSZQMAVufn5KSDzE4EGxQIAPEFQdQ==": "utter_happy",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohvSg1taSWgBmlJSWpRfEQpeSZQMAVufn5KSDzE4l0SkZiQUElfmNiAVKZa5w=": "action_listen"
+  }
+}

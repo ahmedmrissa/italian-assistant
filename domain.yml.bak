@@ -1,0 +1,176 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - ask_grammar
+  - ask_vocabulary
+  - practice_conversation
+  - set_level
+  - get_progress
+  - ask_for_help
+  - ask_level
+  - ask_topic
+  - change_topic
+  - ask_exercise
+  - submit_exercise
+  - ask_pronunciation
+  - ask_culture
+  - ask_translation
+  - inform_name
+  - inform_origin
+  - inform_age
+  - inform_occupation
+  - login
+  - register
+  - logout
+
+entities:
+  - topic
+  - grammar_point
+  - vocabulary_word
+  - level
+  - language
+
+slots:
+  user_level:
+    type: text
+    mappings:
+    - type: custom
+  conversation_topic:
+    type: text
+    mappings:
+    - type: custom
+  current_exercise:
+    type: text
+    mappings:
+    - type: custom
+  user_language:
+    type: text
+    mappings:
+    - type: custom
+
+responses:
+  utter_greet:
+  - text: "Ciao! Sono il tuo assistente per l'apprendimento dell'italiano. Come posso aiutarti oggi?"
+  - text: "Buongiorno! Sono qui per aiutarti a imparare l'italiano. Di cosa hai bisogno?"
+
+  utter_cheer_up:
+  - text: "Ecco un piccolo incoraggiamento: sei sulla buona strada!"
+
+  utter_did_that_help:
+  - text: "Ti è stato d'aiuto?"
+
+  utter_happy:
+  - text: "Ottimo! Sono felice che stai bene!"
+
+  utter_goodbye:
+  - text: "Ciao, ci sentiamo presto!"
+  - text: "Arrivederci! Continua a praticare l'italiano!"
+
+  utter_iamabot:
+  - text: "Sono un assistente virtuale per l'apprendimento dell'italiano, alimentato da Rasa."
+
+  utter_ask_grammar:
+  - text: "Posso aiutarti con la grammatica italiana. Di quale argomento vorresti parlare?"
+  - text: "Perfetto! Possiamo esercitarci con la grammatica italiana. Che aspetto ti interessa?"
+
+  utter_ask_vocabulary:
+  - text: "Possiamo esercitarci con il vocabolario italiano. Che tipo di parole vorresti imparare?"
+  - text: "Ottimo! Possiamo imparare nuove parole. Di quale categoria hai bisogno?"
+
+  utter_practice_conversation:
+  - text: "Ottimo! Possiamo praticare la conversazione. Di cosa vorresti parlare?"
+  - text: "Perfetto! Di che argomento vorresti parlare in italiano?"
+
+  utter_set_level:
+  - text: "Impostiamo il tuo livello di italiano. Qual è il tuo livello attuale?"
+  - text: "Per personalizzare la tua esperienza, mi puoi dire il tuo livello di italiano?"
+
+  utter_get_progress:
+  - text: "Ecco i tuoi progressi finora..."
+  - text: "Ecco come stai andando finora nel tuo percorso italiano..."
+
+  utter_ask_for_help:
+  - text: "Posso aiutarti. Di cosa hai bisogno?"
+  - text: "Sono qui per aiutarti. Cosa posso fare per te?"
+
+  utter_ask_level:
+  - text: "Qual è il tuo livello di italiano?"
+  - text: "Mi puoi dire il tuo livello di italiano per personalizzare le lezioni?"
+
+  utter_ask_topic:
+  - text: "Di quale argomento vorresti parlare?"
+  - text: "Che argomento ti interessa di più?"
+
+  utter_change_topic:
+  - text: "Certo, possiamo cambiare argomento. Di cosa vorresti parlare?"
+  - text: "Va bene, di che altro possiamo parlare?"
+
+  utter_ask_exercise:
+  - text: "Possiamo fare un esercizio. Sei pronto?"
+  - text: "Vorresti fare un esercizio per praticare?"
+
+  utter_submit_exercise:
+  - text: "Perfetto! Hai completato l'esercizio. Vediamo i risultati."
+  - text: "Grazie per aver completato l'esercizio. Ecco il tuo punteggio."
+
+  utter_ask_pronunciation:
+  - text: "Possiamo esercitarci con la pronuncia. Vuoi provare a leggere qualcosa?"
+  - text: "Perfetto! Possiamo lavorare sulla tua pronuncia. Sei pronto?"
+
+  utter_ask_culture:
+  - text: "Posso raccontarti qualcosa sulla cultura italiana. Cosa ti interessa?"
+  - text: "Ottimo! L'Italia ha una ricca cultura. Di cosa vorresti sapere?"
+
+  utter_ask_translation:
+  - text: "Posso aiutarti con la traduzione. Cosa vorresti tradurre?"
+  - text: "Certo! Dimmi cosa vorresti tradurre dall'italiano."
+
+  utter_ask_origin:
+  - text: "Piacere {name}! Da dove vieni?"
+
+  utter_ask_age:
+  - text: "Interessante! {origin} è una grande città. Quanti anni hai?"
+
+  utter_ask_occupation:
+  - text: "{age} anni! Sei giovane. Cosa fai nella vita?"
+
+  utter_offer_help:
+  - text: "Che bello! Studi l'italiano? Posso aiutarti a imparare l'italiano. Di cosa vorresti parlare?"
+
+  utter_ask_language_learning:
+  - text: "Che bello! Studi l'italiano?"
+
+  utter_login_prompt:
+  - text: "Per favore, inserisci la tua email e password per accedere."
+  - text: "Inserisci le tue credenziali per accedere al tuo account."
+
+  utter_register_prompt:
+  - text: "Per favore, inserisci la tua email, nome completo e password per registrarti."
+  - text: "Inserisci le tue informazioni per creare un nuovo account."
+
+  utter_login_success:
+  - text: "Accesso effettuato con successo! Benvenuto {name}."
+  - text: "Ciao {name}! Hai effettuato l'accesso al tuo account."
+
+  utter_register_success:
+  - text: "Registrazione completata con successo! Benvenuto {name}."
+  - text: "Ciao {name}! Il tuo account è stato creato con successo."
+
+  utter_logout_success:
+  - text: "Disconnessione effettuata con successo. A presto!"
+  - text: "Sei stato disconnesso. Ci sentiamo presto!"
+
+  utter_auth_error:
+  - text: "Si è verificato un errore durante l'autenticazione. Per favore riprova."
+  - text: "Non sono riuscito a completare l'autenticazione. Per favore verifica le tue credenziali."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

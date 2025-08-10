@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Italian Teacher Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .chat-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 18px;
+            max-width: 70%;
+        }
+        .user-message {
+            background-color: #007bff;
+            color: white;
+            margin-left: auto;
+        }
+        .bot-message {
+            background-color: #e9ecef;
+            color: #333;
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        #user-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        #send-button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #send-button:hover {
+            background-color: #0056b3;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Italian Teacher Assistant</h1>
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                Ciao! Sono il tuo assistente per l'apprendimento dell'italiano. Come posso aiutarti oggi?
+            </div>
+        </div>
+        <div class="input-container">
+            <input type="text" id="user-input" placeholder="Scrivi il tuo messaggio qui..." onkeypress="handleKeyPress(event)">
+            <button id="send-button" onclick="sendMessage()">Invia</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to add a message to the chat
+        function addMessage(text, isUser) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Function to send a message to the chatbot
+        async function sendMessage() {
+            const userInput = document.getElementById('user-input');
+            const message = userInput.value.trim();
+            
+            if (message) {
+                // Add user message to chat
+                addMessage(message, true);
+                userInput.value = '';
+                
+                try {
+                    // Send message to Rasa server
+                    const response = await fetch('http://localhost:5005/webhooks/rest/webhook', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            sender: 'user',
+                            message: message
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    // Add bot response to chat
+                    if (data && data.length > 0) {
+                        data.forEach(item => {
+                            if (item.text) {
+                                addMessage(item.text, false);
+                            }
+                            if (item.image) {
+                                const img = document.createElement('img');
+                                img.src = item.image;
+                                img.style.maxWidth = '100%';
+                                img.style.borderRadius = '5px';
+                                document.getElementById('chat-messages').appendChild(img);
+                            }
+                        });
+                    } else {
+                        addMessage("Scusa, non ho capito. Puoi ripetere?", false);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    addMessage("Mi dispiace, c'è stato un errore. Riprova più tardi.", false);
+                }
+            }
+        }
+
+        // Function to handle Enter key press
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Add initial bot message
+        window.onload = function() {
+            addMessage("Benvenuto nel tuo assistente per l'apprendimento dell'italiano! Posso aiutarti con la grammatica, il vocabolario, la pronuncia e molto altro. Di cosa hai bisogno?", false);
+        };
+    </script>
+</body>
+</html>
